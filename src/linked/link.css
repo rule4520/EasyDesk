@@ -1,0 +1,12 @@
+#notice{min-height:41px;padding:5px 0}
+#username,#password,#confirmPassword{font-size:16px}
+@media(max-width:800px){
+  .signin{padding:29px 28px 32px}
+  .scene{padding:20px 26px}
+  .scene .art{max-width:43%}
+  .shell{max-width:448px}
+}
+@media(max-height:570px){
+  #welcome{padding-top:12px;padding-bottom:12px}
+  .scene{min-height:80px}
+}

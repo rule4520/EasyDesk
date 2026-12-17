@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f4f7ff">
+<title>轻连远程</title>
+<link rel="icon" href="/brand.svg">
+<link rel="stylesheet" href="/ui.css">
+<script defer src="/client.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true">
+<symbol id="monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2.4"/><path d="M8 21h8m-4-4v4"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 5v2"/></symbol>
+<symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.2"/><path d="M4 21c0-8 16-8 16 0"/></symbol>
+<symbol id="eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="square" viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5"/></symbol>
+<symbol id="power" viewBox="0 0 24 24"><path d="M12 2v10M7 5a9 9 0 1 0 10 0"/></symbol>
+<symbol id="keyboard" viewBox="0 0 24 24"><rect x="1.5" y="5" width="21" height="14" rx="2.5"/><path d="M5 9h.2M9 9h.2M13 9h.2M17 9h.2M5 12h.2M9 12h.2M13 12h.2M17 12h.2M8 15.5h8"/></symbol>
+<symbol id="hand" viewBox="0 0 24 24"><path d="M7.5 12V5a1.5 1.5 0 0 1 3 0v6-8a1.5 1.5 0 0 1 3 0v8-6a1.5 1.5 0 0 1 3 0v7-4a1.5 1.5 0 0 1 3 0v7a7 7 0 0 1-7 7c-3 0-5-1-7-4l-3-5c-.9-2.3 1.7-3.3 3-1l2 2Z"/></symbol>
+<symbol id="mouse" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 2v8H5m7 0h7"/></symbol>
+<symbol id="chevron" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+</svg>
+<main id="welcome">
+  <div class="shell">
+    <section class="scene">
+      <div class="brand"><img src="/brand.svg" alt="" width="37" height="37">轻连远程</div>
+      <div class="intro"><h1>电脑就在手边。</h1><p>随时回到熟悉的桌面</p></div>
+      <svg class="art" viewBox="0 0 440 278" aria-hidden="true">
+        <defs>
+          <linearGradient id="sky" x1="0" x2=".7" y2="1"><stop stop-color="#6b95ff"/><stop offset=".64" stop-color="#c5e0ff"/><stop offset="1" stop-color="#ecfcff"/></linearGradient>
+          <linearGradient id="ridge" x2=".4" y2="1"><stop stop-color="#5c91ff"/><stop offset="1" stop-color="#254ccd"/></linearGradient>
+          <linearGradient id="front" x2="1" y2=".4"><stop stop-color="#1c379e"/><stop offset="1" stop-color="#417aff"/></linearGradient>
+          <linearGradient id="stand" x2=".25" y2="1"><stop stop-color="#86a7eb"/><stop offset="1" stop-color="white"/></linearGradient>
+          <clipPath id="wide"><rect x="65" y="34" width="290" height="170" rx="11"/></clipPath>
+          <clipPath id="narrow"><rect x="304" y="100" width="77" height="150" rx="13"/></clipPath>
+        </defs>
+        <ellipse cx="215" cy="243" rx="170" ry="14" fill="#527ee2" opacity=".13"/>
+        <path d="M185 218h50l6 16q25 2 25 7H154q0-5 25-7Z" fill="url(#stand)" stroke="#adc6f6"/>
+        <rect x="55" y="24" width="310" height="196" rx="19" fill="#7196de"/>
+        <rect x="55" y="20" width="310" height="196" rx="19" fill="#fafcff" stroke="#fff" stroke-width="3"/>
+        <g clip-path="url(#wide)">
+          <rect x="65" y="34" width="290" height="170" fill="url(#sky)"/>
+          <circle cx="267" cy="91" r="35" fill="#fff9e9"/>
+          <path d="M63 123Q97 78 165 125T362 100V210H63Z" fill="#85bdff"/>
+          <path d="M50 114Q110 67 216 151T370 135V220H50Z" fill="url(#ridge)"/>
+          <path d="M57 169Q97 230 219 154T366 117V222H50Z" fill="url(#front)"/>
+          <path d="M51 175Q136 213 239 149" fill="none" stroke="#799fff" stroke-width="2"/>
+          <path d="m158 92 35 19-17 4-8 16Z" fill="#fff" stroke="#3353c0" stroke-width="2.3" stroke-linejoin="round"/>
+        </g>
+        <rect x="294" y="94" width="94" height="165" rx="20" fill="#6a8dd2"/>
+        <rect x="298" y="94" width="90" height="162" rx="18" fill="white" stroke="#ccdeff"/>
+        <g clip-path="url(#narrow)"><rect x="304" y="100" width="77" height="150" fill="url(#sky)"/>
+          <circle cx="363" cy="145" r="18" fill="#fff8e1"/>
+          <path d="M300 165q30-12 86 37v60h-90Z" fill="url(#ridge)"/>
+          <path d="M300 232q35-48 85-59v90h-85Z" fill="url(#front)"/>
+        </g>
+        <rect x="332" y="105" width="21" height="5" rx="3" fill="#294388"/>
+        <rect x="329" y="241" width="28" height="3" rx="2" fill="white"/>
+        <path d="M166 124C136 208 330 97 342 182" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="4 7"/>
+        <circle cx="342" cy="184" r="14" fill="#4ce0c6" stroke="white" stroke-width="3"/>
+        <path d="m336 184 4 4 8-9" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </section>
+    <section class="signin">
+      <h2 id="loginTitle">账号登录</h2>
+      <section id="publicPanel" hidden>
+        <div id="publicIntro">
+          <b>用自己的手机授权</b>
+          <p>在手机上一次勾选多台电脑。网吧电脑不保存登录，不共享本机。</p>
+        </div>
+        <div id="publicOffer" hidden>
+          <small>请在手机上核对下列文字</small><b id="matchWords"></b>
+          <p>打开手机轻连的「网吧授权」，只确认你自己发起且文字一致的请求。</p>
+        </div>
+        <p id="publicStatus" role="status"></p>
+        <button id="beginPublic" class="primary">请求手机授权</button>
+        <button id="cancelPublic" hidden>取消本次请求</button>
+        <small>公用电脑可能记录你的屏幕和操作。请勿处理支付、密码等敏感信息。</small>
+      </section>
+      <div id="restoring" hidden>
+        <div class="waitStatus"><span id="waitWheel"></span><b id="restoreTitle">正在自动登录</b></div>
+        <p id="restoreHint" role="status">正在查找账号主机…</p>
+        <button id="retryLogin" class="primary" hidden>立即重试</button>
+        <button id="forgetSaved">退出登录</button>
+      </div>
+      <form id="login">
+        <div id="credentials">
+          <label for="username">账号</label>
+          <div class="field"><svg><use href="#user"/></svg><input autocomplete="username" id="username" maxlength="24" required placeholder="请输入账号"></div>
+          <label for="password">密码</label>
+          <div class="field"><svg><use href="#lock"/></svg><input id="password" autocomplete="current-password" type="password" maxlength="128" required placeholder="请输入密码"><button id="show" type="button" aria-label="显示密码"><svg><use href="#eye"/></svg></button></div>
+          <div id="confirmation" hidden>
+            <label for="confirmPassword">确认密码</label>
+            <div class="field"><svg><use href="#lock"/></svg><input id="confirmPassword" type="password" maxlength="128" autocomplete="new-password" placeholder="请再次输入密码" disabled></div>
+          </div>
+        </div>
+        <div id="notice" role="status"></div>
+        <button class="primary" id="signIn"><span>登录</span><svg><use href="#arrow"/></svg></button>
+        <button type="button" id="register">注册账号</button>
+      </form>
+      <div class="private" id="loginHint"><svg><use href="#lock"/></svg>使用主机账号安全登录</div>
+      <p class="licenseNote">仅限个人非商业使用、学习与交流，禁止商用。</p>
+    </section>
+  </div>
+</main>
+<main id="library" hidden>
+  <div class="libraryShell">
+    <div class="accountRow"><div class="brand"><img src="/brand.svg" width="35" height="35" alt="">轻连远程</div><div class="accountTools"><button id="mobileApprovals" hidden>网吧授权</button><button id="logoff">退出登录</button></div></div>
+    <section class="machines">
+      <div class="listHeading"><div><h1>远程电脑</h1><p id="listNote">选择要连接的电脑</p></div><div class="accountTools"><button id="openAllPC" hidden>全部打开</button><button id="tilePC" hidden>平铺窗口</button><button id="refreshList">刷新</button></div></div>
+      <div id="publicBanner" hidden><b>网吧授权中</b><p>本次访问不限时。关闭单个桌面或收起到托盘不会结束授权，离开前请点「结束本次授权」。</p></div>
+      <div id="machineList"></div>
+      <div id="allowPanel" hidden>
+        <div><b id="localName"></b><p id="shareHint">正在恢复远程连接…</p></div>
+        <button id="allowPC" disabled>连接中…</button>
+      </div>
+      <div id="bootPanel" hidden>
+        <div><b>开机启动</b><p>登录 Windows 后自动运行轻连，等待主机上线并恢复连接。</p></div>
+        <button id="bootToggle" aria-pressed="false">开启</button>
+      </div>
+      <p id="listError" role="status"></p>
+    </section>
+  </div>
+</main>
+<main id="session" hidden>
+  <header>
+    <span id="temporaryTime" hidden></span>
+    <div class="identity"><img src="/brand.svg" width="28" height="28" alt=""><div><b id="machine"></b><small><i></i><span id="status">正在连接</span></small></div></div>
+    <span id="role"></span><span id="metric"></span>
+    <div class="actions">
+      <select id="display" aria-label="选择显示器"></select>
+      <select id="quality" aria-label="画面质量"><option value="0">省流</option><option value="1" selected>均衡</option><option value="2">高清</option><option value="3">精细</option></select>
+      <button id="changePc" title="选择远程电脑" aria-label="选择远程电脑" hidden><svg><use href="#monitor"/></svg><span>切换电脑</span></button>
+      <button id="fullscreen" title="全屏" aria-label="全屏"><svg><use href="#square"/></svg></button>
+      <button id="exit" title="断开桌面" aria-label="断开桌面"><svg><use href="#power"/></svg><span>断开</span></button>
+    </div>
+  </header>
+  <div id="stage">
+    <canvas id="desk" tabindex="0" aria-label="远程桌面"></canvas>
+    <div id="message" role="status">正在接收桌面…</div>
+  </div>
+  <div id="writer" hidden>
+    <form id="typeForm"><input id="words" autocomplete="off" placeholder="输入中文或其他文字" maxlength="2048"><button class="primary">发送</button></form>
+    <div id="keys"><button data-keys="27">Esc</button><button data-keys="9">Tab</button><button data-keys="91">Win</button><button data-keys="17,67">复制</button><button data-keys="17,86">粘贴</button><button data-keys="17,90">撤销</button><button data-keys="8">退格</button><button data-keys="13">回车</button><button data-keys="37">←</button><button data-keys="38">↑</button><button data-keys="40">↓</button><button data-keys="39">→</button></div>
+  </div>
+  <footer>
+    <div id="controls"><button id="typing"><svg><use href="#keyboard"/></svg>键盘</button><button id="rclick"><svg><use href="#mouse"/></svg>右键</button></div>
+    <button id="pan"><svg><use href="#hand"/></svg>平移</button>
+    <div id="zoom"><button id="less" aria-label="缩小">−</button><button id="fit">适应</button><button id="more" aria-label="放大">+</button></div>
+    <button id="help" aria-label="操作帮助">?</button>
+  </footer>
+  <nav id="sideRail" aria-label="横屏控制栏">
+    <button id="railHide" aria-label="收起工具栏"><svg><use href="#chevron"/></svg>收起</button>
+    <button id="railKeyboard"><svg><use href="#keyboard"/></svg>键盘</button>
+    <button id="railRight"><svg><use href="#mouse"/></svg>右键</button>
+    <button id="railPan"><svg><use href="#hand"/></svg>平移</button>
+    <button id="railMore"><svg><use href="#monitor"/></svg>更多</button>
+    <button id="railExit" aria-label="退出全屏"><svg><use href="#square"/></svg>退出全屏</button>
+  </nav>
+  <button id="railShow" aria-label="展开工具栏"><svg><use href="#chevron"/></svg></button>
+  <section id="railPanel" hidden>
+    <div class="railTitle"><b id="railName"></b><button id="closeMore">关闭</button></div>
+    <div class="railRow"><select id="railDisplay" aria-label="切换显示器"></select><select id="railQuality" aria-label="选择画质"></select></div>
+    <div class="railRow"><button id="railLess">−</button><button id="railFit">适应屏幕</button><button id="railPlus">+</button></div>
+    <button id="railApprove" hidden>网吧授权</button>
+    <div class="railRow"><button id="railChange">选择电脑</button><button id="railDisconnect">断开连接</button></div>
+  </section>
+  <aside id="guide" hidden><b>操作提示</b><p id="tips">轻点左键，长按右键，按住滑动可拖拽。双指上下滑动滚屏，双指捏合缩放。打开「平移」可移动放大后的画面。</p><p>电脑键盘可直接输入，中文请用「键盘」发送。点击缩放中间的数字恢复适应屏幕。</p><button id="got">知道了</button></aside>
+</main>
+<main id="approvalPanel" hidden>
+  <div class="requestTop"><h2>网吧授权</h2><button id="closeApproval">返回</button></div>
+  <p>核对电脑名和四个词，只选择本次要用的电脑。可随时撤销一台或全部结束。</p>
+  <div id="pendingList"></div>
+  <div id="approvalHint" role="status"></div>
+  <button id="refreshApprovals">刷新请求</button>
+</main>
+</body></html>

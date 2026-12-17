@@ -1,0 +1,135 @@
+/* Android overlay. Keep all geometry in CSS pixels so it matches PointerEvent coordinates. */
+#session{--tools-blue:#4978f8;--key-bg:#36415a}
+#session.phoneFull #sideRail button{height:clamp(40px,13.6vh,66px);gap:2px}
+#session.phoneFull #sideRail button svg{width:20px;height:20px}
+#session.phoneFull #sideRail{justify-content:space-around}
+#session.phoneFull #sideRail button.active{color:#fff;background:#244db8}
+#session.phoneFull #sideRail #railMouse.active{background:#1b5e79;color:#d5faff}
+@media(max-width:430px){#session footer{gap:4px}#session footer #controls{gap:4px}#session footer button:not(.primary){padding:0 7px}#session footer #zoom button{min-width:27px}#session footer #fit{width:42px}}
+@media(max-width:360px){#session footer button:not(.primary){padding:0 5px;font-size:12px}#session footer #help{width:26px}#session footer #zoom button{min-width:24px}}
+#session #writer,#session.phoneFull #writer{flex:none;max-height:100%;padding:0;background:#111a2df7;border-top:1px solid #50617f;box-shadow:0 -5px 26px #030b1c44;overflow:hidden;touch-action:none}
+#phoneDeck{margin:auto;max-width:1300px;display:flex;flex-direction:column;gap:6px;color:#e8effe;padding:4px 8px 8px;--gap:clamp(3px,.55vw,7px);height:clamp(220px,65vh,348px);height:clamp(220px,65dvh,348px);max-height:94vh;max-height:94dvh;touch-action:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
+#phoneDeck.tall{height:min(85vh,485px);height:min(85dvh,485px)}
+#phoneDeck[data-mode=ime]{height:auto;overflow-y:auto;touch-action:pan-y}
+#phoneDeck .deckTop,#phoneDeck .deckRec,#phoneDeck .deckTabs,#phoneDeck .deckActions{display:flex;align-items:center;gap:5px;flex-shrink:0}
+#phoneDeck .deckTop{min-height:33px;justify-content:space-between}
+#phoneDeck .deckTabs{gap:2px}
+#phoneDeck .deckActions{margin-left:auto}
+#session #phoneDeck .deckTop button,#session #phoneDeck .deckRec button{height:33px;min-width:32px;background:transparent;border:0;font-size:13px;padding:0 11px;border-radius:8px;color:#acbcd6}
+#session #phoneDeck .deckTabs button[aria-pressed=true]{background:#294689;color:#f3f7ff;font-weight:600}
+#session #phoneDeck .deckActions button{padding:0 8px}
+#session #phoneDeck .deckActions .deckPlus{color:#a6d7ff;background:#223556}
+#session #phoneDeck .deckActions .deckClose{font-family:Arial,sans-serif;font-size:23px;color:white;background:#293650}
+#session #phoneDeck .deckSize[aria-pressed=true]{color:#8eb6ff}
+#phoneDeck .deckHint{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#97d7ff;font-size:13px;letter-spacing:.02em;line-height:22px;margin-left:10px}
+#phoneDeck .deckRec{background:#1f304c;border-radius:9px;padding:1px 5px 1px 12px}
+#phoneDeck .recordInfo{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;font-size:13px;color:#c5e0ff}
+#session #phoneDeck .deckRec .deckSave{background:var(--tools-blue);color:#fff}
+#phoneDeck.recording{height:min(77vh,405px);height:min(77dvh,405px)}
+#phoneDeck .keySheet,#phoneDeck .numPart{display:flex;flex-direction:column;flex:1;min-height:0;gap:var(--gap)}
+#phoneDeck .kbdRow{display:flex;flex:1;min-height:0;gap:var(--gap)}
+#phoneDeck .keySheet>.kbdRow:first-child{flex:.9}
+#session #phoneDeck .keycap{position:relative;flex:1 1 0;display:flex;align-items:center;justify-content:center;min-width:0;width:auto;height:auto;line-height:1;box-shadow:inset 0 -2px #161e32cc,inset 0 1px #58637a;color:white;border:0;padding:0 1px 1px;font-size:clamp(13px,1.9vw,20px);border-radius:clamp(4px,.83vw,10px);background:var(--key-bg);transition:none;touch-action:none}
+#session #phoneDeck .keycap.func,#session #phoneDeck .keycap.mod{background:#27324b;box-shadow:inset 0 -2px #141b2d,inset 0 1px #44506a;font-size:clamp(11px,1.65vw,17px);color:#dce8fc}
+#session #phoneDeck .keycap.enter{background:#305cc7;color:white;font-weight:600;font-size:clamp(12px,1.72vw,17px)}
+#session #phoneDeck .keycap[data-vk="8"]{font-size:18px}
+#session #phoneDeck .keycap small{position:absolute;top:2px;right:4px;font-weight:400;color:#a1b3d2;font-size:clamp(8px,1.23vw,12px)}
+#session #phoneDeck .keycap:has(small) span{transform:translate(-3px,2px)}
+#session #phoneDeck.shifted .keycap small{color:#fff;font-weight:600}
+#session #phoneDeck .keycap.mod{color:#b8d4ff}
+#session #phoneDeck .keycap.chosen{background:#3568da;color:white;box-shadow:inset 0 0 0 1.3px #8ab8ff,inset 0 -2px #264c9e}
+#session #phoneDeck .keycap.isDown,#session #phoneDeck .keycap:active{background:#638efa;color:#fff;box-shadow:inset 0 0 0 1.4px #a9caff}
+#phoneDeck .auxSheet{display:flex;gap:12px;flex:1;min-height:0}
+#phoneDeck .numPart:last-child{flex:1.25;border-left:1px solid #53627d55;padding-left:12px}
+#phoneDeck .shortcutSheet{min-height:0;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;padding:0 1px}
+#phoneDeck .shortcutGrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;touch-action:pan-y;padding-bottom:2px}
+#session #phoneDeck .oneCombo{flex-direction:column;align-items:flex-start;gap:4px;min-width:0;border:1px solid #455471;padding:6px 9px;height:clamp(49px,12vh,68px);height:clamp(49px,12dvh,68px);border-radius:9px;background:#283650;touch-action:pan-y;overflow:hidden}
+#session #phoneDeck .oneCombo b{font-weight:600;line-height:1.25;color:#f3f7ff;font-size:clamp(12px,1.65vw,16px)}
+#session #phoneDeck .oneCombo span{display:block;max-width:100%;font-size:clamp(10px,1.45vw,14px);font-family:Arial,sans-serif;color:#afceff;line-height:1.18;white-space:normal;text-align:left;overflow-wrap:anywhere}
+#session #phoneDeck .oneCombo.savedCombo{background:#134758;border-color:#237587}
+#session #phoneDeck .oneCombo.savedCombo span{color:#baf4f3}
+#session #phoneDeck .oneCombo.removeKey{border-color:#c9536e;background:#601f32}
+#session #phoneDeck .oneCombo:active{background:#3769d2}
+#session #phoneDeck .imeSheet{min-height:0;overflow:auto;touch-action:pan-y}
+#session #phoneDeck #typeForm{padding:2px 1px}
+#session #phoneDeck #keys{touch-action:pan-x}
+#session #phoneDeck #keys button{flex-shrink:0}
+@media(max-width:720px){
+  #session #phoneDeck .deckTop button{font-size:12px;padding:0 7px}
+  #phoneDeck .deckHint{margin-left:2px;font-size:11px}
+  #phoneDeck .shortcutGrid{grid-template-columns:repeat(5,minmax(0,1fr))}
+}
+@media(orientation:portrait){
+  #phoneDeck{padding:5px 4px 7px;height:clamp(260px,37dvh,410px);max-height:56dvh;--gap:3px}
+  #phoneDeck.tall{height:48dvh}
+  #phoneDeck.recording{height:43dvh}
+  #phoneDeck .shortcutGrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #session #phoneDeck .oneCombo{height:55px}
+}
+@media(max-width:520px){
+  #session #phoneDeck .deckTop button{padding:0 5px;min-width:0;font-size:11.5px}
+  #session #phoneDeck .deckActions button{padding:0 6px}
+  #session #phoneDeck .deckActions .deckClose{width:30px}
+  #phoneDeck .deckActions,#phoneDeck .deckTop{gap:3px}
+  #phoneDeck .deckHint{display:none}
+  #session #phoneDeck .keySheet .keycap.func,#session #phoneDeck .keySheet .keycap.mod{font-size:10px}
+  #session #phoneDeck .keySheet .keycap.longName{font-size:9px}
+  #session #phoneDeck .keySheet .keycap.enter{font-size:11px}
+  #session #phoneDeck .keycap small{right:3px;top:4px}
+  #session #phoneDeck .keycap:has(small) span{transform:translate(-2px,4px)}
+  #session #phoneDeck .deckActions svg{width:16px;height:16px}
+}
+@media(max-width:370px){#session #phoneDeck .deckTop button{font-size:10.5px;padding:0 4px}#session #phoneDeck .deckActions .deckSize{display:none}#session #phoneDeck .deckActions button{padding:0 4px}}
+@media(max-height:325px){#phoneDeck{height:76dvh;--gap:3px}#phoneDeck.recording{height:92dvh}#phoneDeck .deckRec{padding-top:0;padding-bottom:0}#session #phoneDeck .deckTop button,#session #phoneDeck .deckRec button{height:30px}}
+/* The shared origin is the arrow tip, not the top-left of the phone screen. */
+#mouseRig,#simMouse,.touchArrow,.wheelRose{position:absolute;left:0;top:0;touch-action:none;user-select:none;-webkit-user-select:none}
+#mouseRig{z-index:3;pointer-events:none;width:0;height:0;will-change:transform}
+#simMouse{pointer-events:auto;left:var(--mouse-x);top:var(--mouse-y);width:144px;height:141px;transform-origin:top left;filter:drop-shadow(0 4px 9px #15264050);-webkit-tap-highlight-color:transparent}
+#mouseRig.separatePad #simMouse{left:8px;top:8px}
+#session #simMouse button{display:flex;border:0;transition:none;touch-action:none;min-width:0;height:auto;padding:0;border-radius:0;line-height:1;background:transparent;color:#294868}
+#simMouse .mouseShell{position:absolute;inset:0;background:#d8eaffdf;border:1.6px solid #465d81;border-radius:51px 51px 38px 38px;overflow:hidden;box-shadow:inset 0 1px 2px #fff}
+#session #simMouse .mouseShell button{position:absolute;box-sizing:border-box;font-weight:600;font-size:14px;color:#25466d}
+#session #simMouse #mouseL,#session #simMouse #mouseR{top:0;width:50%;height:56%;background:#dcecffaa;align-items:center}
+#session #simMouse #mouseL{left:0;border-right:1.5px solid #647e9e;padding-right:15px}
+#session #simMouse #mouseR{right:0;padding-left:15px}
+#session #simMouse #mousePalm{bottom:0;height:44.5%;width:100%;left:0;border-top:1.5px solid #647e9e;padding-top:11px;background:#bcd5fa99}
+.palmDots{display:block;width:40px;height:20px;background:radial-gradient(circle,#6c87af 1.45px,transparent 1.65px) center/8px 8px}
+#session #simMouse #mouseWheel,#session #simMouse #mouseMiddle{left:50%;transform:translateX(-50%);z-index:1;border:1.5px solid #6685aa;background:#eef6ff;border-radius:12px;width:35px}
+#session #simMouse #mouseWheel{top:7%;height:39%;flex-direction:column;justify-content:space-evenly;gap:0;box-shadow:0 1px 3px #29478530}
+#mouseWheel i{font-style:normal;font-size:10px}
+#mouseWheel em{display:block;width:13px;height:3px;background:#8da1be;border-radius:3px}
+#session #simMouse #mouseMiddle{top:47%;height:23%;width:42px;font-size:12px}
+#session #simMouse .mouseShell button.lit{background:#639bfa!important;color:#fff!important}
+#session #simMouse #mousePalm.lit{background:#97c8fc!important}
+#simMouse .padTip{display:none}
+#simMouse.touchpad{width:247px;height:145px}
+#simMouse.touchpad .mouseShell{border-radius:20px;background:#c6dcf4c9}
+#session #simMouse.touchpad #mousePalm{top:0;bottom:auto;height:68%;border-top:0;border-bottom:1px solid #536d90;padding:0}
+#session #simMouse.touchpad #mousePalm .padTip{display:inline;color:#425f81;font-size:13px;font-weight:500;pointer-events:none}
+#simMouse.touchpad .palmDots{display:none}
+#session #simMouse.touchpad #mouseL,#session #simMouse.touchpad #mouseR{bottom:0;top:auto;height:32%;width:33.33%;padding:0;border:0}
+#session #simMouse.touchpad #mouseMiddle{top:auto;bottom:0;left:33.33%;height:32%;width:33.34%;transform:none;border:0;border-left:1px solid #637ea0;border-right:1px solid #637ea0;border-radius:0;font-size:14px}
+#session #simMouse.touchpad #mouseWheel{display:none}
+#session .touchArrow{z-index:2;pointer-events:none;will-change:transform;filter:drop-shadow(0 1px 2px #0c1844aa)}
+#session .touchArrow svg{width:23px;height:27px;display:block;fill:white;stroke:#19365c;stroke-width:1.9px;position:relative;left:-1.4375px;top:-1.42px;z-index:2}
+.touchArrow:after{content:"";position:absolute;border-radius:50%;width:22px;height:22px;left:-11px;top:-11px;border:2px solid #8cdfff;background:#4298ff59;opacity:0}
+.touchArrow.holding:after,.touchArrow.pulse:after{opacity:1}
+#simMouse.wheeling{opacity:.32}
+.wheelRose{z-index:4;width:128px;height:128px;pointer-events:none;transform:translate(-50%,-50%);filter:drop-shadow(0 3px 4px #10204066)}
+.wheelRose b,.wheelRose i{position:absolute;display:grid;place-items:center;background:#14243bd9;color:white;width:42px;height:42px;border-radius:11px;font-size:16px}
+.wheelRose b[data-dir=up]{left:43px;top:0}
+.wheelRose b[data-dir=down]{left:43px;bottom:0}
+.wheelRose b[data-dir=left]{left:0;top:43px}
+.wheelRose b[data-dir=right]{right:0;top:43px}
+.wheelRose b.hot{background:#3475ef}
+.wheelRose i{width:38px;height:38px;top:45px;left:45px;background:#9cccff;border:4px solid #dbecff;border-radius:50%}
+
+
+#session #phoneDeck .shortcutGrid{grid-template-columns:repeat(var(--cols,6),minmax(0,1fr))}
+#session #phoneDeck .oneCombo{height:var(--shortcut-h,48px)}
+#session #phoneDeck .oneCombo span{font-size:clamp(10px,1.42vw,14px)}
+@media(max-width:500px){#session #phoneDeck .oneCombo span{font-size:11px}}
+@media(max-width:360px){#session #phoneDeck .oneCombo span{font-size:10px}}
+
+#session #railPanel .mouseStyle{margin:0;color:#c3d4f4}
+#session #railPanel #mouseStyle{max-width:none;min-width:105px;text-align:center}

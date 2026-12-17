@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <!-- The WPF process declares PerMonitorV2 via its manifest. WinForms is only used for the tray and display APIs. -->
+    <NoWarn>$(NoWarn);WFO0003</NoWarn>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <AssemblyName>EasyDesk</AssemblyName>
+    <RootNamespace>EasyDesk</RootNamespace>
+    <Product>轻连远程 · 社区版</Product>
+    <Description>轻连远程 · Windows 主机</Description>
+    <Version>6.0.1</Version>
+    <SatelliteResourceLanguages>zh-Hans;en</SatelliteResourceLanguages>
+    <ServerGarbageCollection>false</ServerGarbageCollection>
+    <DebugType Condition="'$(Configuration)' == 'Release'">none</DebugType>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4402.50" />
+    <EmbeddedResource Include="web/*" />
+    <EmbeddedResource Include="linked/*" />
+    <EmbeddedResource Include="../dist/windows/许可声明/*.txt" LogicalName="EasyDesk.legal.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="app.ico" />
+    <EmbeddedResource Include="../LICENSE" LogicalName="EasyDesk.LICENSE" />
+    <EmbeddedResource Include="../THIRD_PARTY_NOTICES.md" LogicalName="EasyDesk.THIRD_PARTY_NOTICES" />
+    <InternalsVisibleTo Include="EasyDesk.Tests" />
+    <InternalsVisibleTo Include="EasyDesk.Provision" />
+    <EmbeddedResource Include="../.tools/instance/host.id" Condition="Exists('../.tools/instance/host.id')" LogicalName="EasyDesk.host.id" />
+  </ItemGroup>
+</Project>

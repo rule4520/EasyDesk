@@ -1,0 +1,67 @@
+<Window x:Class="EasyDesk.ChoiceWindow"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="轻连远程" Width="556" SizeToContent="Height" WindowStartupLocation="CenterScreen"
+ ResizeMode="NoResize" FontFamily="Microsoft YaHei UI" FontSize="14" Background="#F4F7FE" Foreground="#182747"
+ UseLayoutRounding="True" TextOptions.TextFormattingMode="Display">
+ <Window.Resources>
+  <Style x:Key="Option" TargetType="Button">
+   <Setter Property="Background" Value="White"/>
+   <Setter Property="Foreground" Value="#182747"/>
+   <Setter Property="BorderBrush" Value="#DDE6F6"/>
+   <Setter Property="Margin" Value="0,0,0,13"/>
+   <Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="Template">
+    <Setter.Value>
+     <ControlTemplate TargetType="Button">
+      <Border x:Name="Box" CornerRadius="14" BorderThickness="1.5" BorderBrush="{TemplateBinding BorderBrush}" Background="{TemplateBinding Background}" Padding="18,16">
+       <ContentPresenter/>
+      </Border>
+      <ControlTemplate.Triggers>
+       <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Box" Property="Background" Value="#EEF3FF"/><Setter TargetName="Box" Property="BorderBrush" Value="#7792F7"/></Trigger>
+       <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Box" Property="BorderBrush" Value="#3155ED"/></Trigger>
+       <Trigger Property="IsPressed" Value="True"><Setter TargetName="Box" Property="Background" Value="#E6EEFF"/></Trigger>
+      </ControlTemplate.Triggers>
+     </ControlTemplate>
+    </Setter.Value>
+   </Setter>
+  </Style>
+  <Style TargetType="TextBlock" x:Key="Copy"><Setter Property="Foreground" Value="#607191"/><Setter Property="TextWrapping" Value="Wrap"/><Setter Property="FontSize" Value="13"/><Setter Property="LineHeight" Value="21"/></Style>
+ </Window.Resources>
+ <StackPanel Margin="32,27,32,24">
+  <StackPanel Orientation="Horizontal" Margin="0,0,0,24">
+   <Image Name="Brand" Width="36" Height="36" Margin="0,0,11,0"/>
+   <TextBlock Text="轻连远程" VerticalAlignment="Center" FontSize="21" FontWeight="Bold"/>
+  </StackPanel>
+  <TextBlock Name="Heading" Text="选择使用环境" FontWeight="SemiBold" FontSize="23"/>
+  <TextBlock Name="Hint" Style="{StaticResource Copy}" Margin="0,8,0,20" Text="公用设备请选择网吧电脑，不需要在这台电脑输入密码。"/>
+  <Button Name="First" AutomationProperties.Name="网吧电脑" Style="{StaticResource Option}" Click="PickFirst">
+   <Grid>
+    <Grid.ColumnDefinitions><ColumnDefinition Width="62"/><ColumnDefinition Width="*"/><ColumnDefinition Width="20"/></Grid.ColumnDefinitions>
+    <Border CornerRadius="13" HorizontalAlignment="Left" Width="47" Height="47" VerticalAlignment="Center" Background="#EAF0FF">
+     <TextBlock Name="FirstIcon" Text="&#xEA18;" FontFamily="Segoe MDL2 Assets" Foreground="#3155ED" FontSize="23" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+    </Border>
+    <StackPanel Grid.Column="1">
+     <TextBlock Name="FirstTitle" Text="网吧电脑" FontWeight="SemiBold" FontSize="17"/>
+     <TextBlock Name="FirstBody" Style="{StaticResource Copy}" Margin="0,5,0,0" Text="手机授权多台电脑，不保存登录，不共享本机。"/>
+    </StackPanel>
+    <TextBlock Grid.Column="2" Text="&#xE76C;" FontFamily="Segoe MDL2 Assets" Foreground="#617DDF" VerticalAlignment="Center"/>
+   </Grid>
+  </Button>
+  <Button Name="Second" AutomationProperties.Name="安全电脑" Style="{StaticResource Option}" Click="PickSecond">
+   <Grid>
+    <Grid.ColumnDefinitions><ColumnDefinition Width="62"/><ColumnDefinition Width="*"/><ColumnDefinition Width="20"/></Grid.ColumnDefinitions>
+    <Border Name="SecondBadge" CornerRadius="13" HorizontalAlignment="Left" Width="47" Height="47" VerticalAlignment="Center" Background="#E0F7F0">
+     <TextBlock Name="SecondIcon" Text="&#xE7F8;" FontFamily="Segoe MDL2 Assets" Foreground="#008669" FontSize="23" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+    </Border>
+    <StackPanel Grid.Column="1">
+     <TextBlock Name="SecondTitle" Text="安全电脑" FontWeight="SemiBold" FontSize="17"/>
+     <TextBlock Name="SecondBody" Style="{StaticResource Copy}" Margin="0,5,0,0" Text="仅限自己的电脑。记住登录，主人账号可远程操作本机。"/>
+    </StackPanel>
+    <TextBlock Grid.Column="2" Text="&#xE76C;" FontFamily="Segoe MDL2 Assets" Foreground="#617DDF" VerticalAlignment="Center"/>
+   </Grid>
+  </Button>
+  <CheckBox Name="Remember" Content="记住我的选择，下次直接进入" FontSize="14" IsChecked="True" Margin="2,5,0,8" VerticalContentAlignment="Center"/>
+  <TextBlock Name="Foot" Style="{StaticResource Copy}" FontSize="12" Text="按住 Shift 打开可重新选择。网吧电脑仍需每次用手机授权。" Margin="1,4,0,0"/>
+ </StackPanel>
+</Window>
